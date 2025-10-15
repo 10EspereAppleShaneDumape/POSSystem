@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5 text-center" style="background-color: #2b2a42; padding: 2rem; border-radius: 10px;">
+    <h1 class="display-4 fw-bold mb-3" style="color: #330a9c;">🛒 Welcome to POS System</h1>
+
+    <p class="lead mb-4" style="color: #ffffffb3;">
+        Modern Point of Sale system for efficient sales and inventory management.
+    </p>
+
+    <hr class="my-4" style="border-top: 2px solid #05a8f9;" />
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4" style="background-color: #aa83f6;">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-3 fw-semibold" style="color: #330a9c;">💡 Features</h4>
+                    <p class="card-text" style="color: #2b2a42;">
+                        Our POS system provides seamless <strong>sales management</strong>,
+                        <strong>inventory tracking</strong>, and <strong>user role management</strong>
+                        to help your business run smoothly.
+                    </p>
+                    @if (!User.Identity!.IsAuthenticated)
+                    {
+                        <a asp-controller="Account" asp-action="Login"
+                           class="btn mt-3 px-4"
+                           style="background-color: #05a8f9; color: white; border: none;">
+                            Get Started
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

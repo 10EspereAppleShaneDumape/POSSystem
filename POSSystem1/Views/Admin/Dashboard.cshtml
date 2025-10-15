@@ -1,0 +1,111 @@
+﻿@model POSSystem1.Controllers.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid" style="background-color: #2b2a42; padding: 2rem; border-radius: 10px;">
+    <h1 class="fw-bold mb-4" style="color: #330a9c;">📊 Admin Dashboard</h1>
+
+    <div class="card shadow-sm p-4 mb-4" style="background-color: #aa83f6; color: #2b2a42; border: none;">
+        <h4 class="mb-3" style="color: #330a9c;">Manage Users</h4>
+        <p>You can add new Cashiers or Staff accounts here.</p>
+        <a asp-controller="Admin" asp-action="AddUser" asp-route-userType="Cashier"
+           class="btn" style="background-color: #05a8f9; color: white; border: none;">
+            ➕ Add Cashier
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card text-white shadow" style="background-color: #4c00bb;">
+                <div class="card-body">
+                    <h4>@Model.TotalProducts</h4>
+                    <p>Total Products</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-white shadow" style="background-color: #330a9c;">
+                <div class="card-body">
+                    <h4>@Model.TotalSales</h4>
+                    <p>Total Sales</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-white shadow" style="background-color: #005f95;">
+                <div class="card-body">
+                    <h4>₱@Model.TodaySales.ToString("N2")</h4>
+                    <p>Today's Sales</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.LowStockProducts.Any())
+    {
+        <div class="card shadow mb-4" style="background-color: #aa83f6; border: none;">
+            <div class="card-header" style="background-color: #ffcc00; color: #2b2a42;">
+                <h5 class="mb-0">⚠️ Low Stock Alert</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr style="color: #330a9c;">
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Model.LowStockProducts)
+                        {
+                            <tr>
+                                <td>@product.Name</td>
+                                <td><span class="badge" style="background-color: #d9534f;">@product.Quantity</span></td>
+                                <td>₱@product.Price.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <div class="card shadow" style="background-color: #aa83f6; border: none;">
+        <div class="card-header text-white" style="background-color: #2b2a42;">
+            <h5 class="mb-0">💰 Recent Sales</h5>
+        </div>
+        <div class="card-body">
+            @if (Model.RecentSales.Any())
+            {
+                <table class="table table-hover">
+                    <thead>
+                        <tr style="color: #330a9c;">
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Cashier</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sale in Model.RecentSales)
+                        {
+                            <tr>
+                                <td>#@sale.SaleId</td>
+                                <td>@sale.Date.ToString("MMM dd, yyyy HH:mm")</td>
+                                <td>@sale.User?.FullName</td>
+                                <td>₱@sale.TotalAmount.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted text-center">No sales yet.</p>
+            }
+        </div>
+    </div>
+</div>

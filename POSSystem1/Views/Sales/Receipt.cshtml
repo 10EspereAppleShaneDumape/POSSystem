@@ -1,0 +1,29 @@
+﻿@model IEnumerable<POSSystem1.Models.Sale>
+
+@{
+    ViewData["Title"] = "Sale Receipts";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h3 class="text-center mb-4" style="color:#2b2242;">🧾 Sale Receipts</h3>
+
+    @foreach (var sale in Model)
+    {
+        <div class="card shadow-lg p-4 mb-4" style="border: 1px solid #330b8e; background-color:#f7f5ff;">
+            <p><strong style="color:#4c0bca;">Sale ID:</strong> <span style="color:#2b2242;">@sale.SaleId</span></p>
+            <p><strong style="color:#4c0bca;">Total Amount:</strong> <span style="color:#2b2242;">₱@sale.TotalAmount.ToString("N2")</span></p>
+            <p><strong style="color:#4c0bca;">Status:</strong> <span style="color:#2b2242;">@sale.Status</span></p>
+            <p><strong style="color:#4c0bca;">Date:</strong> <span style="color:#2b2242;">@sale.Date.ToString("MMMM dd, yyyy")</span></p>
+            <h5 style="color:#330b8e;">Items:</h5>
+            <ul class="list-group">
+                @foreach (var item in sale.SaleItems)
+                {
+                    <li class="list-group-item" style="background-color:#aa93f5; color:#2b2242;">
+                        @item.Product.Name - Quantity: @item.Quantity, Subtotal: ₱@item.Subtotal.ToString("N2")
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</div>

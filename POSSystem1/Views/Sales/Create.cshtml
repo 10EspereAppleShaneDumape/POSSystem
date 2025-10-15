@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "New Sale";
+}
+
+<div class="container-fluid">
+    <h1 class="fw-bold mb-4" style="color:#2b2242;">🛒 New Sale</h1>
+
+    <div class="card shadow-lg p-4" style="border-color:#330b8e;">
+        <form asp-action="Create" method="post" id="saleForm">
+            <div id="saleItems">
+                <div class="row mb-3 sale-item">
+                    <div class="col-md-6">
+                        <label class="form-label" style="color:#2b2242;">Product</label>
+                        <select name="productIds" class="form-select product-select" required
+                                style="border-color:#4c0bca; color:#0c3925;">
+                            <option value="">-- Select Product --</option>
+                            @foreach (var product in ViewBag.Products)
+                            {
+                                <option value="@product.ProductId" data-price="@product.Price" data-stock="@product.Quantity">
+                                    @product.Name - ₱@product.Price.ToString("N2") (Stock: @product.Quantity)
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" style="color:#2b2242;">Quantity</label>
+                        <input type="number" name="quantities" class="form-control quantity-input" min="1" value="1" required
+                               style="border-color:#4c0bca; color:#0c3925;" />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label" style="color:#2b2242;">&nbsp;</label>
+                        <button type="button" class="btn w-100 remove-item"
+                                style="background-color:#330b8e; color:#aa93f5; border:none;">
+                            Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn mb-3" id="addItem"
+                    style="border: 1px solid #05aff0; color: #05aff0; background: transparent;">
+                ➕ Add Item
+            </button>
+
+            <hr style="border-color:#aa93f5;" />
+
+            <div class="d-flex justify-content-between align-items-center" style="color:#2b2242;">
+                <h4>Total: <span id="totalAmount">₱0.00</span></h4>
+                <div>
+                    <button type="submit" class="btn px-4" style="background-color:#4c0bca; color:#aa93f5;">
+                        💰 Complete Sale
+                    </button>
+                    <a asp-action="Index" class="btn ms-2 px-4" style="border: 1px solid #aa93f5; color:#aa93f5; background: transparent;">
+                        Cancel
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let itemCount = 1;
+
+        document.getElementById('addItem').addEventListener('click', function() {
+            const itemsContainer = document.getElementById('saleItems');
+            const newItem = itemsContainer.firstElementChild.cloneNode(true);
+            newItem.querySelectorAll('select, input').forEach(input => input.value = input.type === 'number' ? 1 : '');
+            itemsContainer.appendChild(newItem);
+            itemCount++;
+            updateTotal();
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-item') && itemCount > 1) {
+                e.target.closest('.sale-item').remove();
+                itemCount--;
+                updateTotal();
+            }
+        });
+
+        document.addEventListener('change', updateTotal);
+        document.addEventListener('input', updateTotal);
+
+        function updateTotal() {
+            let total = 0;
+            document.querySelectorAll('.sale-item').forEach(item => {
+                const select = item.querySelector('.product-select');
+                const quantity = item.querySelector('.quantity-input').value;
+                if (select.value) {
+                    const price = parseFloat(select.options[select.selectedIndex].dataset.price || 0);
+                    total += price * quantity;
+                }
+            });
+            document.getElementById('totalAmount').textContent = '₱' + total.toFixed(2);
+        }
+    </script>
+}

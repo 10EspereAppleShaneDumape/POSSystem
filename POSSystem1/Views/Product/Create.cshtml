@@ -1,0 +1,43 @@
+﻿@model POSSystem1.Models.Product
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<div class="d-flex justify-content-center align-items-center mt-4" style="background-color: #2b2a42; padding: 2rem; border-radius: 10px;">
+    <div class="card shadow-lg p-4 w-100" style="max-width: 600px; background-color: #aa83f6; color: #2b2a42;">
+        <h3 class="text-center mb-4 fw-bold" style="color: #330a9c;">➕ Add New Product</h3>
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label" style="color: #330a9c;">Product Name</label>
+                <input asp-for="Name" class="form-control" style="border-color: #4c00bb;" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label" style="color: #330a9c;">Price</label>
+                <input asp-for="Price" class="form-control" type="number" step="0.01" style="border-color: #4c00bb;" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Quantity" class="form-label" style="color: #330a9c;">Stock Quantity</label>
+                <input asp-for="Quantity" class="form-control" type="number" style="border-color: #4c00bb;" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label" style="color: #330a9c;">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3" style="border-color: #4c00bb;"></textarea>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn px-4" style="background-color: #05a8f9; color: white;">💾 Save</button>
+                <a asp-action="Index" class="btn ms-2 px-4" style="border: 2px solid #05a8f9; color: #05a8f9;">← Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,28 @@
+﻿@model POSSystem1.Models.Product
+@{
+    ViewData["Title"] = "Delete Product";
+    Layout = "_Layout";
+}
+
+<div class="d-flex justify-content-center align-items-center mt-4" style="background-color: #2b2a42; padding: 2rem; border-radius: 10px;">
+    <div class="card shadow-lg p-4 w-100" style="max-width: 600px; background-color: #aa83f6; color: #2b2a42;">
+        <h3 class="text-center mb-4 fw-bold" style="color: #330a9c;">🗑 Confirm Delete</h3>
+        <div class="alert" style="background-color: #ff4d4d; color: white; border: none;">
+            Are you sure you want to delete the product "<strong>@Model.Name</strong>"? This action cannot be undone.
+        </div>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="ProductId" />
+            <div class="mb-3" style="color: #330a9c;">
+                <p><strong>Product Name:</strong> @Model.Name</p>
+                <p><strong>Price:</strong> ₱@Model.Price.ToString("N2")</p>
+                <p><strong>Stock Quantity:</strong> @Model.Quantity</p>
+            </div>
+            <button type="submit" class="btn w-100 py-2" style="background-color: #d90429; color: white;">Confirm Delete</button>
+            <a asp-action="Index" class="btn w-100 mt-2" style="background-color: #5f5f5f; color: white; border: none;">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

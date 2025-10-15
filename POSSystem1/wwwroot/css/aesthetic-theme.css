@@ -1,0 +1,29 @@
+﻿.bg-light-purple {
+    background-color: #f3e8ff;
+}
+
+.bg-pastel-purple {
+    background-color: #cdb4f8;
+}
+
+.bg-pastel-blue {
+    background-color: #d0e2ff;
+}
+
+.bg-pink {
+    background-color: #ffc9de;
+}
+
+.bg-purple {
+    background-color: #dab6fc;
+}
+
+.bg-green {
+    background-color: #b5ead7;
+}
+
+.pastel-hover:hover {
+    background-color: #ece7fa !important;
+    color: #6a5acd !important;
+    transition: background-color 0.3s, color 0.3s;
+}

@@ -1,0 +1,146 @@
+﻿@model POSSystem1.Models.AddUserViewModel
+@{
+    ViewData["Title"] = "Add User";
+}
+
+<style>
+    .add-user-container {
+        background-color: #f0e6ff; /* pastel lavender */
+        padding: 2rem;
+        border-radius: 10px;
+        color: #4a3f72; /* dark pastel purple */
+        max-width: 600px;
+        margin: 2rem auto;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .add-user-card {
+        background-color: #d9ccff; /* lighter pastel purple */
+        border: none;
+        color: #3d2c72; /* deeper pastel purple */
+        padding: 2rem;
+        box-shadow: 0 4px 10px rgba(150, 130, 255, 0.3);
+        border-radius: 12px;
+    }
+
+        .add-user-card label {
+            color: #5a4d8b;
+            font-weight: 600;
+        }
+
+        .add-user-card input,
+        .add-user-card select {
+            border: 1.5px solid #a594e0; /* pastel purple border */
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            color: #3d2c72;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 0.25rem;
+            margin-bottom: 1rem;
+            background-color: #f5f3ff;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .add-user-card input:focus,
+            .add-user-card select:focus {
+                border-color: #6c63ff;
+                box-shadow: 0 0 8px #b9b2ff;
+                outline: none;
+                background-color: #fff;
+            }
+
+    .btn-create {
+        background-color: #b19cd9; /* pastel purple button */
+        color: white;
+        border: none;
+        font-weight: 600;
+        padding: 0.75rem;
+        border-radius: 8px;
+        width: 100%;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-create:hover {
+            background-color: #9177ff;
+        }
+
+    .btn-view-users {
+        background-color: #8ea7ff; /* pastel blue */
+        color: white;
+        border: none;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 1rem;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-view-users:hover {
+            background-color: #6a85ff;
+            color: white;
+        }
+
+    .text-danger {
+        color: #d362a4; /* pastel pink/red */
+        font-weight: 600;
+        margin-top: -0.75rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .alert-success {
+        background-color: #d4f0dc; /* pastel green */
+        color: #2e7d32;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(100, 180, 120, 0.3);
+    }
+</style>
+
+<div class="add-user-container">
+    <h2 class="mb-3">Add New User</h2>
+
+    <form asp-action="AddUser" method="post" class="add-user-card">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+
+        <label asp-for="UserType" class="form-label"></label>
+        <select asp-for="UserType">
+            <option value="Cashier">Cashier</option>
+            <option value="Staff">Staff</option>
+        </select>
+
+        <button type="submit" class="btn-create">Create Account</button>
+    </form>
+
+    <a asp-action="UserList" class="btn-view-users">View All Users</a>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

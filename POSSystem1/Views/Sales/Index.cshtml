@@ -1,0 +1,58 @@
+﻿@model IEnumerable<POSSystem1.Models.Sale>
+@{
+    ViewData["Title"] = "Sales History";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold" style="color:#2b2242;">💰 Sales History</h1>
+        @if (User.IsInRole("Admin") || User.IsInRole("Cashier"))
+        {
+            <a asp-action="Create"
+               class="btn"
+               style="background-color:#4c0bca; color:#aa93f5; border:none;">
+                ➕ New Sale
+            </a>
+        }
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive shadow-lg rounded-4 overflow-hidden" style="border:1px solid #330b8e;">
+            <table class="table table-hover mb-0" style="color:#2b2242;">
+                <thead style="background-color:#05aff0; color:#222;">
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Date</th>
+                        <th>Cashier</th>
+                        <th>Items</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sale in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge"
+                                      style="background-color:#aa93f5; color:#2b2242;">
+                                    #@sale.SaleId
+                                </span>
+                            </td>
+                            <td>@sale.Date.ToString("MMM dd, yyyy HH:mm")</td>
+                            <td>@sale.User?.FullName</td>
+                            <td>@sale.SaleItems.Count items</td>
+                            <td class="fw-bold">₱@sale.TotalAmount.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center" style="color:#4c0bca; border-color:#330b8e;">
+            No sales recorded yet.
+        </div>
+    }
+</div>

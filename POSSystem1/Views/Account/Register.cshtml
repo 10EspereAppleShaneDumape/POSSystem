@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - POS System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        :root {
+            --transition-speed: 0.3s;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            transition: all var(--transition-speed);
+            z-index: 1000;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            min-height: 100vh;
+            transition: all var(--transition-speed);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-nav {
+            padding: 15px 0;
+        }
+
+        .nav-item {
+            margin: 5px 15px;
+        }
+
+        .nav-link {
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: block;
+            transition: all var(--transition-speed);
+        }
+
+            .nav-link:hover {
+                transform: translateX(5px);
+            }
+
+            .nav-link.active {
+                font-weight: bold;
+            }
+
+        .user-info {
+            padding: 15px;
+            border-top: 1px solid;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all var(--transition-speed);
+        }
+
+        .role-badge {
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+
+        /* Light Theme with your purple/blue palette */
+        [data-bs-theme="light"] {
+            --sidebar-bg: #a893f5; /* light purple */
+            --sidebar-border: #330b8e; /* dark purple */
+            --sidebar-header-bg: #003025; /* teal/dark blue */
+            --sidebar-header-text: #f0e5ff; /* very light purple (almost white) */
+            --nav-link-color: #222342; /* very dark purple */
+            --nav-link-hover-bg: #d7cfff; /* pale purple */
+            --nav-link-hover-color: #003025; /* teal/dark blue */
+            --nav-link-active-bg: #330b8e; /* dark purple */
+            --nav-link-active-color: #e0d7ff; /* light purple */
+            --user-info-bg: #d7cfff; /* pale purple */
+            --main-bg: #f0e5ff; /* very light purple */
+            --text-color: #222342; /* very dark purple */
+            --btn-primary-bg: #330b8e;
+            --btn-primary-hover-bg: #4c0bca;
+        }
+
+        /* Dark Theme with similar palette */
+        [data-bs-theme="dark"] {
+            --sidebar-bg: #222342; /* very dark purple */
+            --sidebar-border: #4c0bca; /* medium purple */
+            --sidebar-header-bg: #003025; /* teal/dark blue */
+            --sidebar-header-text: #a893f5; /* light purple */
+            --nav-link-color: #aa93f5; /* medium-light purple */
+            --nav-link-hover-bg: #330b8e; /* dark purple */
+            --nav-link-hover-color: #00baff; /* bright blue, slight tweak for contrast */
+            --nav-link-active-bg: #330b8e; /* dark purple */
+            --nav-link-active-color: #e0d7ff; /* light purple */
+            --user-info-bg: #330b8e; /* dark purple */
+            --main-bg: #121212; /* keep dark background */
+            --text-color: #a893f5; /* light purple */
+            --btn-primary-bg: #4c0bca;
+            --btn-primary-hover-bg: #330b8e;
+        }
+
+        .sidebar {
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border);
+        }
+
+        .sidebar-header {
+            background-color: var(--sidebar-header-bg);
+            color: var(--sidebar-header-text);
+            border-bottom-color: var(--sidebar-border);
+        }
+
+        .nav-link {
+            color: var(--nav-link-color);
+        }
+
+            .nav-link:hover {
+                background-color: var(--nav-link-hover-bg);
+                color: var(--nav-link-hover-color);
+            }
+
+            .nav-link.active {
+                background-color: var(--nav-link-active-bg);
+                color: var(--nav-link-active-color);
+            }
+
+        .user-info {
+            background-color: var(--user-info-bg);
+            border-top-color: var(--sidebar-border);
+            color: var(--text-color);
+        }
+
+        .main-content {
+            background-color: var(--main-bg);
+            color: var(--text-color);
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Bootstrap btn primary override to use palette */
+        .btn-primary {
+            background-color: var(--btn-primary-bg);
+            border-color: var(--btn-primary-bg);
+            color: var(--sidebar-header-text);
+        }
+
+            .btn-primary:hover {
+                background-color: var(--btn-primary-hover-bg);
+                border-color: var(--btn-primary-hover-bg);
+                color: var(--sidebar-header-text);
+            }
+
+        media (max-width: 768px) {
+            .sidebar
+
+        {
+            width: 100%;
+            height: auto;
+            position: relative;
+        }
+
+        .main-content {
+            margin-left: 0;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h5 class="mb-0">🛒 POS System</h5>
+            <button id="themeToggle" class="theme-toggle" title="Toggle Theme">🌙</button>
+        </div>
+
+        @* User info and nav remain unchanged *@
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="user-info">
+                <small>Welcome,</small>
+                <div class="d-flex align-items-center">
+                    <strong>@(User.Identity?.Name ?? "User")</strong>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span class="badge bg-danger role-badge">ADMIN</span>
+                    }
+                    else if (User.IsInRole("Cashier"))
+                    {
+                        <span class="badge bg-primary role-badge">CASHIER</span>
+                    }
+                    else if (User.IsInRole("Staff"))
+                    {
+                        <span class="badge bg-success role-badge">STAFF</span>
+                    }
+                </div>
+            </div>
+        }
+
+        <nav class="sidebar-nav">
+            <div class="nav-item">
+                <a class="nav-link" asp-controller="Home" asp-action="Index">🏠 Home</a>
+            </div>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="nav-item">
+                        <a class="nav-link" asp-controller="Admin" asp-action="Dashboard">📊 Dashboard</a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-controller="Product" asp-action="Index">📦 Products</a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-controller="Admin" asp-action="SalesHistory">💰 Sales</a>
+                    </div>
+                }
+
+                @if (User.IsInRole("Cashier"))
+                {
+                    <div class="nav-item">
+                        <a class="nav-link" asp-controller="Sales" asp-action="Create">🛒 New Sale</a>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link" asp-controller="Sales" asp-action="Receipt">📋Receipt</a>
+                    </div>
+                }
+
+                @if (User.IsInRole("Staff"))
+                {
+                    <div class="nav-item">
+                        <a class="nav-link" asp-controller="Sales" asp-action="Index">📋 View Sales</a>
+                    </div>
+                }
+
+                <div class="nav-item">
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="nav-link text-start border-0 bg-transparent w-100">🚪 Logout</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="nav-item">
+                    <a class="nav-link" asp-controller="Account" asp-action="Login">🔐 Login</a>
+                </div>
+                <div class="nav-item">
+                    <a class="nav-link" asp-controller="Account" asp-action="Register">👤 Register</a>
+                </div>
+            }
+        </nav>
+    </div>
+
+    <div class="main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-bs-theme', savedTheme);
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon();
+        });
+
+        function updateThemeIcon() {
+            const currentTheme = html.getAttribute('data-bs-theme');
+            themeToggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath =
